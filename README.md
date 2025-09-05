@@ -1,50 +1,121 @@
-# Welcome to your Expo app 👋
+# RooMatch - College Housing & Roommate Marketplace
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A cross-platform mobile app built with React Native and Expo for college students to find rooms and roommates.
 
-## Get started
+## Features
 
-1. Install dependencies
+### Phase 1 - Core Functionality
 
+#### Authentication
+- Mock .edu email authentication
+- Automatic username and college parsing from email
+- User verification status display
+
+#### Navigation
+- Bottom tab navigation with 5 tabs:
+  - **Home**: Unified feed of rooms and roommate profiles
+  - **Saved**: User's saved posts with filtering
+  - **Add**: Multi-step forms to create posts
+  - **Inbox**: Messaging system with conversations
+  - **Profile**: User profile and post management
+
+#### Posts & Feed
+- **Room Listings**: Price, location, amenities, house rules, availability
+- **Roommate Profiles**: Budget range, lifestyle preferences, move-in dates
+- **Sponsored & Urgent** post boosting
+- **Ad insertion** every 5-6 organic posts
+- **Smart ranking**: Sponsored → Urgent → Newest
+- **Advanced filtering**: Type, price, college, preferences
+- **Search functionality**: Title, location, username
+
+#### Messaging
+- Real-time conversation interface
+- Message history and unread indicators
+- User-to-user messaging for post inquiries
+
+#### User Management
+- Profile editing with photos, major, bio
+- Post management (edit, delete, archive)
+- Saved posts organization
+- Settings and preferences
+
+## Tech Stack
+
+- **React Native** with Expo
+- **TypeScript** for type safety
+- **React Navigation** for routing
+- **AsyncStorage** for local persistence
+- **Context API** for state management
+
+## Getting Started
+
+1. Install dependencies:
    ```bash
    npm install
    ```
 
-2. Start the app
-
+2. Start the development server:
    ```bash
-   npx expo start
+   npm start
    ```
 
-In the output, you'll find options to open the app in a
+3. Open in:
+   - iOS Simulator
+   - Android Emulator  
+   - Expo Go app on your device
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Demo Accounts
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+For testing, use these demo .edu emails:
+- `sarah.chen@ucsd.edu` - UCSD student with posts
+- `mike.johnson@usc.edu` - USC student  
+- `emma.davis@ucla.edu` - UCLA student (unverified)
 
-## Get a fresh project
+## Project Structure
 
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+roomatch_v2/
+├── app/                    # Expo Router pages
+│   ├── (tabs)/            # Tab navigation screens
+│   └── _layout.tsx        # Root layout with providers
+├── components/            # Reusable UI components
+│   ├── PostCard.tsx       # Post display component
+│   ├── AuthScreen.tsx     # Authentication screen
+│   └── ui/               # Base UI components
+├── contexts/             # React Context providers
+│   ├── AuthContext.tsx   # Authentication state
+│   └── AppStateContext.tsx # App-wide state
+├── data/                 # Mock data
+│   └── dummyData.ts      # Sample users, posts, conversations
+└── types/               # TypeScript definitions
+    └── index.ts         # Core type definitions
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Key Features Implemented
 
-## Learn more
+✅ Mock .edu email authentication with college parsing  
+✅ 5-tab bottom navigation (Home, Saved, Add, Inbox, Profile)  
+✅ Feed with post ranking (Sponsored → Urgent → Newest)  
+✅ Ad insertion every 5-6 posts  
+✅ Advanced filtering and search  
+✅ Save/unsave posts functionality  
+✅ Multi-step forms for creating room/roommate posts  
+✅ Real-time messaging interface  
+✅ Profile management and editing  
+✅ Post management (edit/delete)  
+✅ Trust & verification badges  
+✅ Comprehensive dummy data  
 
-To learn more about developing your project with Expo, look at the following resources:
+## Future Enhancements
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- Photo upload and management
+- Push notifications
+- Real backend integration
+- Student ID verification flow
+- Payment integration
+- Advanced matching algorithms
+- In-app video calls
 
-## Join the community
+## Development Notes
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+This is a frontend-only implementation using dummy data. All functionality works locally without requiring a backend service. The app demonstrates the complete user experience and UI/UX flows planned for the full application.# roomatch_v2
